@@ -57,7 +57,7 @@ stages:
       nfiles: 2
     - path: models/vectorizer.pkl
       hash: md5
-      md5: e3734e3b8f0a3226aae39c176a08c631
+      md5: 0646a7981f4d0b1fb157d62e6e2e2cec
       size: 28332
   model_building:
     cmd: python src/model/model_building.py
@@ -74,14 +74,14 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 12b0b00c1052aa41f3b656d7fe70306c
+      md5: d9e2733a79d23f57e07c0220f0f558ec
       size: 8717
   model_evaluation:
     cmd: python src/model/model_evaluation.py
     deps:
     - path: models/model.pkl
       hash: md5
-      md5: 12b0b00c1052aa41f3b656d7fe70306c
+      md5: d9e2733a79d23f57e07c0220f0f558ec
       size: 8717
     - path: src/model/model_evaluation.py
       hash: md5
@@ -90,7 +90,7 @@ stages:
     outs:
     - path: reports/experiment_info.json
       hash: md5
-      md5: 071bbb183057fc70662d6740dda1590c
+      md5: 448ca36366bda824f2309770ce9e8e89
       size: 82
     - path: reports/metrics.json
       hash: md5
@@ -101,7 +101,7 @@ stages:
     deps:
     - path: reports/experiment_info.json
       hash: md5
-      md5: 071bbb183057fc70662d6740dda1590c
+      md5: 448ca36366bda824f2309770ce9e8e89
       size: 82
     - path: src/model/register_model.py
       hash: md5
