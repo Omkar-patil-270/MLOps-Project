@@ -34,8 +34,14 @@ jobs:
 
       - name: Start local MLflow server
         run: |
-          mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5001 &
-          sleep 5
+          nohup mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5001 > mlflow.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5001 >/dev/null; then
+              echo "MLflow server is ready"
+              break
+            fi
+            sleep 1
+          done
 
       - name: Run pipeline
         run: |
