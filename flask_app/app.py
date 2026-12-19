@@ -67,8 +67,10 @@ def normalize_text(text):
     return text
 
 
-# Set up MLflow tracking URI (use port 5001 so Flask can use port 5000)
-mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5001"))
+# Set up MLflow tracking URI only when explicitly provided (e.g., local MLflow / CI)
+mlflow_uri = os.getenv("MLFLOW_TRACKING_URI")
+if mlflow_uri:
+    mlflow.set_tracking_uri(mlflow_uri)
 
 # Initialize Flask app
 app = Flask(__name__)
@@ -101,6 +103,10 @@ def get_latest_model_version(model_name):
 
 
 def load_app_model():
+    if not os.getenv("MLFLOW_TRACKING_URI"):
+        print("MLFLOW_TRACKING_URI not set; loading local 'models/model.pkl'.")
+        with open("models/model.pkl", "rb") as f:
+            return pickle.load(f)
     try:
         model_version = get_latest_model_version(model_name)
         if not model_version:
